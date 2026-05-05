@@ -1,0 +1,92 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+<div class="orders1">
+  <button (click)="navigate.goBack()" class="btn-back">
+    <i class="fas fa-arrow-left"></i> Back
+  </button>
+
+  <div class="orders-container">
+
+    <div class="filters">
+      <label for="status">Filter by Status:</label>
+      <select id="status" [(ngModel)]="selectedStatus" (change)="loadOrders(0)">
+        <option value="ALL">All</option>
+        <option value="PLACED">Placed</option>
+        <option value="PACKED">Packed</option>
+        <option value="SHIPPED">Shipped</option>
+        <option value="DELIVERED">Delivered</option>
+        <option value="CANCELLED">Cancelled</option>
+      </select>
+
+      <button class="clear-btn" (click)="clearFilter()">Clear Filter</button>
+    </div>
+
+    <h2 *ngIf="isAdmin()">🧑‍💼 All Orders</h2>
+    <h2 *ngIf="!isAdmin()"> 📦 Your Orders</h2>
+
+    <!-- No orders -->
+    <div *ngIf="orders.length === 0" class="no-orders">
+      <p>No orders found.</p>
+    </div>
+
+    <!-- Orders Table -->
+    <table *ngIf="orders.length > 0">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Total Amount</th>
+          <th *ngIf="isAdmin()">Actions</th>
+          <th *ngIf="!isAdmin()">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders" [ngClass]="{'admin-row': isAdmin(), 'user-row': !isAdmin()}">
+          <td>{{ order.id }}</td>
+          <td>{{ order.status }}</td>
+          <td>{{ order.createdAt | date: 'short' }}</td>
+          <td>₹{{ order.totalAmount }}</td>
+
+          <!-- Admin Actions -->
+          <td *ngIf="isAdmin()">
+            <button *ngIf="order.status !== 'CANCELLED' && order.status !== 'DELIVERED'" 
+                    (click)="nextStatus(order)" class="btn-next">
+              Next Status<i class="fas fa-arrow-right"></i>
+            </button>
+            <button *ngIf="order.status !== 'CANCELLED' && order.status !== 'SHIPPED' && order.status !== 'DELIVERED'" 
+                    class="btn-cancel" 
+                    (click)="cancelOrder(order.id)">
+              Cancel
+            </button>
+            <button *ngIf="order.status === 'CANCELLED'" class="btn-cancelled" disabled>
+              Cancelled
+            </button>
+          </td>
+
+          <!-- User Actions -->
+          <td *ngIf="!isAdmin()">
+            <button *ngIf="order.status !== 'CANCELLED' && order.status !== 'DELIVERED'" 
+                    class="btn-cancel" 
+                    (click)="cancelOrder(order.id)">
+              Cancel
+            </button>
+            <button *ngIf="order.status === 'CANCELLED'" class="btn-cancelled" disabled>
+              Cancelled
+            </button>
+            <button class="btn-view" [routerLink]="['/order-track', order.id]">View</button>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="currentPage === 0"><i class="fas fa-arrow-left"></i>Previous</button>
+      <span>Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+      <button (click)="nextPage()" [disabled]="currentPage + 1 >= totalPages">Next<i class="fas fa-arrow-right"></i></button>
+    </div>
+
+  </div>
+</div>

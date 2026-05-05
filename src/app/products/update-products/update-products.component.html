@@ -1,0 +1,53 @@
+<app-admin-navbar></app-admin-navbar>
+<div class="update-container">
+  <h2>Update Product</h2>
+  <link rel="stylesheet" href="update-products.component.css">
+
+  <form (ngSubmit)="updateProduct()" enctype="multipart/form-data">
+     <div class="form-group">
+     
+      <img class="img1" *ngIf="product.imageUrl"
+  [src]="'http://localhost:8080/uploads/' + product.imageUrl" alt="{{ product.name }}"style="max-width: 200px"
+/>
+
+    </div>
+    <div class="form-group">
+      <label>Product Name</label>
+      <input type="text" [(ngModel)]="product.name" name="name" required />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <input type="text" [(ngModel)]="product.description" name="description" required />
+    </div>
+
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number"  min="1" required [(ngModel)]="product.price" name="price" placeholder="Enter Product Price" (input)="checkPriceStock()" />
+          <div *ngIf="priceMessage" class="validation-message">{{ priceMessage }}</div>
+        </div>
+
+        <!-- Stock -->
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number"  min="1" required [(ngModel)]="product.stock" name="stock" placeholder="Enter Product Stock" (input)="checkPriceStock()" />
+          <div *ngIf="stockMessage" class="validation-message">{{ stockMessage }}</div>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select required [(ngModel)]="product.category" name="category">
+            <option value="">Select Category</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+    <div class="form-group">
+      <label>Upload New Image</label>
+      <input type="file" (change)="onFileSelected($event)" #fileInput />
+    </div>
+
+
+
+    <button type="submit" class="btn-update">Update Product</button>
+  </form>
+</div>

@@ -1,0 +1,32 @@
+<div class="notification-container">
+
+  <!-- Bell -->
+  <div class="bell" (click)="toggleDropdown()">
+    🔔
+    <span *ngIf="unreadCount > 0" class="badge">
+      {{ unreadCount }}
+    </span>
+  </div>
+
+  <!-- Dropdown -->
+  <div class="dropdown" *ngIf="showDropdown">
+
+    <div class="header">
+      Notifications
+      <button (click)="markAllRead()">Mark all read</button>
+    </div>
+
+    <div *ngFor="let n of notifications"
+         class="item"
+         [class.unread]="!n.read"
+         (click)="openNotification(n)">
+
+      {{ n.message }}
+    </div>
+
+    <div *ngIf="notifications.length === 0" class="empty">
+      No notifications
+    </div>
+
+  </div>
+</div>

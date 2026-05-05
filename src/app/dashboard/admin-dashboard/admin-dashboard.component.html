@@ -1,0 +1,49 @@
+<link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+      crossorigin="anonymous" />
+
+      <link rel="stylesheet" href="admin-dashboard.component.css">
+
+<div class="navbar">
+  <h2>OrderTrack</h2>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search..." [(ngModel)]="searchQuery" />
+    <i class="fa fa-search"></i>
+  </div>
+
+  <ul class="nav-links">
+    <li><a routerLink="/chart">📊 Dashboard</a></li>
+    <li><a routerLink="/create-product">➕ Add Product</a></li>
+    <li><a routerLink="/details">📦 All Products</a></li>
+    <li><a routerLink="/orders-list">📝 Orders</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <i class="fa-solid fa-circle-user profile-icon" (click)="viewProfile()"></i>
+  </div>
+</div>
+
+<!-- Profile Card Overlay -->
+<div class="profile-card-overlay" *ngIf="showProfile">
+  <div class="profile-card">
+    <div class="card-header">
+      <h2>My Profile</h2>
+      <button class="close-btn" (click)="closeProfile()">✕</button>
+    </div>
+    <div class="card-body">
+      <div class="profile-row">
+        <strong>Name:</strong> <span>{{ userDetails?.username }}</span>
+      </div>
+      <div class="profile-row">
+        <strong>Email:</strong> <span>{{ userDetails?.email }}</span>
+      </div>
+      <div class="profile-row">
+        <strong>Role:</strong> <span>{{ userDetails?.role }}</span>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fa fa-sign-out"></i> Logout
+      </button>
+    </div>
+  </div>
+</div>

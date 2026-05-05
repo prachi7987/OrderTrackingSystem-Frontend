@@ -1,0 +1,81 @@
+<app-admin-navbar></app-admin-navbar>
+
+<div class="app-layout">
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h2>All Products</h2>
+
+      <!-- Filters -->
+      <div class="filters">
+        <select [(ngModel)]="categoryFilter" (change)="onCategoryChange()">
+          <option value="">All Categories</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+
+        <input type="text" placeholder="Search by Name" [(ngModel)]="nameFilter">
+        <input type="number" placeholder="Min Price" [(ngModel)]="minPrice" (input)="checkPrice('min')" min="1">
+        <input type="number" placeholder="Max Price" [(ngModel)]="maxPrice" (input)="checkPrice('max')" min="1">
+
+        <div class="filter-buttons">
+          <button (click)="searchProducts()">Search</button>
+          <button (click)="loadProducts()">Reset</button>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="table-container">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Price (₹)</th>
+              <th>Stock</th>
+              <th>Category</th>
+              
+              <th style="width: 200px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of products">
+             <td><img
+      [src]="'http://localhost:8080/uploads/' + product.imageUrl"
+      alt="{{ product.name }}"
+    /></td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.price }}</td>
+              <td>{{ product.stock || '-' }}</td>
+              <td>{{product.category}}</td>
+              <td class="actions">
+              <button class="update" [routerLink]="['/update-product', product.id]">Update</button>
+             <button
+              class="btn"
+              [ngClass]="product.active ? 'btn-warning' : 'btn-primary'"
+              (click)="toggleProductStatus(product)"
+              >
+              {{ product.active ? 'Disable' : 'Enable' }}
+            </button>
+
+              <button class="delete" 
+                      (click)="deleteProduct(product.id)" 
+                      [disabled]="isNonDeletable(product.status)">
+                Delete
+              </button>
+            </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="products.length === 0" class="empty-state">
+        No products found.
+      </div>
+
+      <div class="pagination">
+        <button (click)="prevPage()" [disabled]="page === 0">Prev</button>
+        <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+        <button (click)="nextPage()" [disabled]="page + 1 >= totalPages">Next</button>
+      </div>
+    </div>
+  </div>

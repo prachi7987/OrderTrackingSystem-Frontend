@@ -1,0 +1,285 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2c3e50;
+  color: #fff;
+  padding: 12px 20px;
+}
+
+.navbar h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #f39c12;
+}
+
+.nav-links a {
+  color: #ecf0f1;
+  margin-left: 20px;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.nav-links a:hover {
+  color: #f39c12;
+}
+
+/* Body Layout */
+.layout-body {
+  display: flex;
+  flex: 1;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #34495e;
+  color: #fff;
+  padding: 20px;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 20px;
+  color: #f39c12;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  margin: 15px 0;
+}
+
+.sidebar ul li a {
+  color: #ecf0f1;
+  text-decoration: none;
+  font-size: 15px;
+  display: block;
+  transition: color 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+  color: #f39c12;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 25px;
+  background: #ecf0f1;
+  overflow-x: auto;
+}
+
+.main-content h2 {
+  margin-bottom: 20px;
+  color: #34495e;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filters input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.filter-buttons {
+  display: flex;      /* 👈 make buttons in a row */
+  gap: 15px;          /* 👈 space between buttons */
+  /* margin-bottom: 20px; */
+}
+
+.filter-buttons button {
+  padding: 10px 30px;
+  border: none;
+  background: #3498db;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-buttons button:hover {
+  background: #2980b9;
+}
+
+/* Products Table */
+.table-container {
+  overflow-x: auto;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.products-table th, .products-table td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+.products-table thead {
+  background: #3498db;
+  color: #fff;
+}
+
+.products-table tbody tr:nth-child(even) {
+  background: #f4f6f8;
+}
+
+.products-table img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.actions button {
+  margin-right: 5px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 13px;
+}
+
+.actions .delete {
+  background: #e74c3c;
+}
+
+.actions .update {
+  background: green;
+}
+
+.actions button:hover {
+  opacity: 0.9;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  color: #7f8c8d;
+  margin-top: 30px;
+  font-size: 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .layout-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    text-align: center;
+    box-shadow: none;
+  }
+
+  .nav-links {
+    display: none; /* Navbar links hide on small screens */
+  }
+
+  .products-table th, .products-table td {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: center;     /* center vertically */
+  gap: 15px;               /* gap between buttons and text */
+  margin-top: 20px;        /* spacing from table */
+  font-family: Arial, sans-serif;
+}
+
+.pagination button {
+  padding: 8px 20px;
+  border: none;
+  background-color: #3498db;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #2980b9;
+}
+
+.pagination button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+button {
+  border-radius: 5px;
+  font-weight: 600;
+  min-width: 80px;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.btn-primary {
+  background-color: #2862a1;
+  color: #fff;
+}
+
+.filters input,
+.filters select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+  transition: border 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.filters select:focus,
+.filters input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+

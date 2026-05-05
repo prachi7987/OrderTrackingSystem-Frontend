@@ -1,0 +1,43 @@
+.container {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+}
+
+.image-section img {
+  width: 350px;
+  border-radius: 10px;
+}
+
+.details-section {
+  flex: 1;
+}
+
+.price {
+  color: green;
+  font-size: 22px;
+}
+
+.desc {
+  margin: 15px 0;
+  color: #555;
+}
+
+.btns {
+  margin-top: 20px;
+}
+
+.cart-btn {
+  padding: 10px 20px;
+  background: white;
+  border: 1px solid purple;
+  color: purple;
+  margin-right: 10px;
+}
+
+.buy-btn {
+  padding: 10px 20px;
+  background: purple;
+  color: white;
+  border: none;
+}

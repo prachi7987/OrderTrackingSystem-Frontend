@@ -1,0 +1,44 @@
+<div class="login-wrapper">
+  <div class="login-container">
+    <h2>Login</h2>
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input
+          type="text"
+          id="email"
+          name="email"
+          [(ngModel)]="user.username"
+          placeholder="Enter your username"
+          required
+        />
+        <div class="error-message" *ngIf="emailError">{{ emailError }}</div>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="user.password"
+          placeholder="Enter your password"
+          required
+        />
+        <div class="error-message" *ngIf="passwordError">{{ passwordError }}</div>
+      </div>
+      <div class="forgot-link">
+  <a routerLink="/forgot-password">Forgot Password?</a>
+</div>
+
+      <div class="error-message" *ngIf="loginError">{{ loginError }}</div>
+
+      <button type="submit" class="btn">Login</button>
+
+      <p class="register-link">
+        Don’t have an account? 
+        <a routerLink="/register">Register</a>
+      </p>
+    </form>
+  </div>
+</div>

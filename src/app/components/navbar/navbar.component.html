@@ -1,0 +1,67 @@
+<link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+      crossorigin="anonymous" />
+
+<div class="navbar">
+  <!-- Brand -->
+  <h2>OrderTrack</h2>
+
+  <link rel="stylesheet" href="navbar.component.css">
+
+  <ul class="nav-links">
+    <li><a routerLink="/all-products">📦 Get All Products</a></li>
+    <li *ngIf="isLogin"><a routerLink="/orders-list">📝 My Orders</a></li>
+   <li *ngIf="!role"><a routerLink="/login">Login</a></li>
+    <li *ngIf="isLogin" class="cart-icon">
+  <a routerLink="/cart">
+    🛒
+    <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+  </a>
+</li>
+ <!-- Notification Dropdown -->
+    <li class="notification" (click)="toggleDropdown()">
+      <i class="fa-solid fa-bell"></i>
+      <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+
+
+      <ul class="dropdown" *ngIf="isDropdownOpen">
+       <button (click)="markAllRead()">Mark all read</button>
+        <li *ngFor="let n of notifications"
+         [class.unread]="!n.read"
+        (click)="goToNotification(n, $event) ">
+          <strong>{{ n.message }}</strong>
+           <small>{{ n.createdAt | date:'short' }}</small>
+        </li>
+      </ul>
+    </li>
+
+  </ul>
+
+<div class="nav-actions" *ngIf="role === 'CUSTOMER'">
+  <div class="profile-dropdown">
+    <i class="fa-solid fa-circle-user profile-icon" (click)="viewProfile()"></i>
+
+    <div class="profile-card-overlay" *ngIf="showProfile">
+      <div class="profile-card">
+        <div class="card-header">
+          <h2>My Profile</h2>
+          <button class="close-btn" (click)="closeProfile()">✕</button>
+        </div>
+        <div class="card-body">
+          <div class="profile-row">
+            <strong>Name:</strong> <span>{{ userDetails?.username }}</span>
+          </div>
+          <div class="profile-row">
+            <strong>Email:</strong> <span>{{ userDetails?.email }}</span>
+          </div>
+          <div class="profile-row">
+            <strong>Role:</strong> <span>{{ userDetails?.role }}</span>
+          </div>
+          <button class="logout-btn" (click)="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>

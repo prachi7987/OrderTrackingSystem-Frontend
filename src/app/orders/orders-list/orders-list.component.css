@@ -1,0 +1,251 @@
+.orders-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+
+}
+.orders-container p{
+  color: white;
+  font-size: 20px;
+}
+.orders1{
+   background: url("https://png.pngtree.com/background/20230618/original/pngtree-online-shopping-in-greece-a-stunning-3d-rendering-for-your-social-picture-image_3754989.jpg");
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.no-orders {
+  text-align: center;
+  color: #888;
+}
+
+button {
+  background-color: chocolate;
+  color: white;
+  border: none;
+  top: 10px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: brown;
+}
+
+.orders-container h2 {
+  color: white;
+  font-size: 1.8rem; /* optional */
+  margin-bottom: 15px; /* optional */
+}
+/* Button Group - right aligned */
+.order-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Common button style */
+.order-actions button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  border: none;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+/* View button */
+.btn-view {
+  background-color: darkgreen; /* blue */
+}
+
+.btn-view:hover {
+  background-color: rgb(113, 161, 66);
+}
+
+/* Cancel button */
+.btn-cancel {
+  background-color: chocolate; /* red */
+  margin-left: 500px;
+}
+
+.btn-cancel:hover {
+  background-color: #a71d2a;
+}
+
+/* Cancelled (disabled) button */
+.btn-cancelled {
+  background-color: gray;
+  cursor: not-allowed;
+  margin-left: 500px;
+}
+
+.pagination {
+  display: flex;
+   bottom: 20px;          /* distance from bottom */
+  left: 50%; 
+  justify-content: center; /* center horizontally */
+  align-items: center;
+  gap: 10px; /* space between buttons and text */
+  margin: 20px 0;
+  flex-wrap: wrap; /* wrap on small screens */
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #145f92; /* blue button */
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #0f5380;
+  transform: translateY(-2px);
+}
+
+.pagination button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(135deg, #0d3e72, #079ec8);
+  padding: 14px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+  width: fit-content;
+  margin-bottom: 20px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.filters label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.filters select {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-weight: 500;
+  background: #ffffff;
+  color: #333;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.filters select:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.4);
+}
+
+.filters select:focus {
+  border: 2px solid #00c6ff;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+.clear-btn {
+  padding: 10px 16px;
+  background: chocolate;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(255, 77, 77, 0.4);
+}
+
+.clear-btn:hover {
+  background: brown ;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(255, 77, 77, 0.6);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-next {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-next:hover {
+    background-color: #45a049;
+}
+
+
+
+table {
+  width: 110%;
+  border-collapse: collapse;
+  background-color: #fff;
+  margin-top: 20px;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 18px;
+  text-align: center;
+}
+
+table th {
+  background-color: #145f92;
+  color: #fff;
+  font-weight: bold;
+}
+
+.admin-row {
+  background-color: #e6f0ff;
+}
+
+.user-row {
+  background-color: #f0f5f7;
+}
+
+.btn-next, .btn-cancel, .btn-cancelled, .btn-view {
+  margin: 2px;
+  font-size: 12px;
+}
+.btn-next i {
+  margin-left: 6px; /* thoda gap text aur icon ke beech */
+}

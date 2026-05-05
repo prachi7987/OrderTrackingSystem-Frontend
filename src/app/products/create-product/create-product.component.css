@@ -1,0 +1,123 @@
+.container {
+  display: flex;
+  height: 100vh;
+  
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px;
+  background: #f4f6f9;
+  overflow-y: auto;
+   background: url("https://png.pngtree.com/background/20230618/original/pngtree-online-shopping-in-greece-a-stunning-3d-rendering-for-your-social-picture-image_3754989.jpg");
+    background-attachment: fixed;
+}
+
+.card {
+  max-width: 500px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+textarea {
+  resize: none;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  background: #2563eb;
+  color: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #1e40af;
+}
+
+.validation-message {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+}
+/* Category Dropdown */
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #d1d1d1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #333;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  appearance: none; /* Removes default arrow */
+  background-image: 
+    linear-gradient(45deg, transparent 50%, #2563eb 50%), 
+    linear-gradient(135deg, #2563eb 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), 
+                       calc(100% - 13px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Label ke sath spacing aur boldness */
+.form-group label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+/* Hover and Focus Effect */
+.form-group select:hover {
+  border-color: #eceef1;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.form-group select:focus {
+  border-color: #dfe3eb;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+  background-color: #f8fafc;
+}
+
+/* Placeholder (Select Category) ka color light */
+.form-group select option[value=""] {
+  color: #999;
+}

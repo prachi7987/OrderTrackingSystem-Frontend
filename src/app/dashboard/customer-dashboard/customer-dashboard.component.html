@@ -1,0 +1,68 @@
+<link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
+      crossorigin="anonymous" 
+      referrerpolicy="no-referrer" />
+
+<div class="dashboard-container">
+  
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Navbar -->
+    <div class="navbar">
+      
+      <!-- Brand -->
+      <h2>OrderTrack</h2>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search..." [(ngModel)]="searchQuery" />
+        <i class="fa fa-search"></i>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a routerLink="/all-products">📦 Get All Products</a></li>
+        <li><a routerLink="/orders-list">📝 My Orders</a></li>
+        <li><a routerLink="/cart">🛒 Cart</a></li>
+      </ul>
+
+      <!-- Profile Actions -->
+      <div class="nav-actions">
+        <div class="profile-dropdown">
+          <i class="fa-solid fa-circle-user profile-icon" (click)="viewProfile()"></i>
+
+          <!-- Profile Overlay -->
+          <div class="profile-card-overlay" *ngIf="showProfile">
+            <div class="profile-card">
+              
+              <!-- Card Header -->
+              <div class="card-header">
+                <h2>My Profile</h2>
+                <button class="close-btn" (click)="closeProfile()">✕</button>
+              </div>
+
+              <!-- Card Body -->
+              <div class="card-body">
+                <div class="profile-row">
+                  <strong>Name:</strong> <span>{{ userDetails?.username }}</span>
+                </div>
+                <div class="profile-row">
+                  <strong>Email:</strong> <span>{{ userDetails?.email }}</span>
+                </div>
+                <div class="profile-row">
+                  <strong>Role:</strong> <span>{{ userDetails?.role }}</span>
+                </div>
+                <button class="logout-btn" (click)="logout()">Logout</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+  

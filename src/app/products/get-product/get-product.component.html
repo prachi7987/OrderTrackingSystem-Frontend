@@ -1,0 +1,28 @@
+<div class="container" *ngIf="product">
+
+  <!-- LEFT SIDE IMAGE -->
+  <div class="image-section">
+    <img [src]="product.imageUrl" alt="product" />
+  </div>
+
+  <!-- RIGHT SIDE DETAILS -->
+  <div class="details-section">
+
+    <h2>{{ product.name }}</h2>
+
+    <h3 class="price">₹{{ product.price }}</h3>
+
+    <p class="desc">{{ product.description }}</p>
+
+    <p><b>Category:</b> {{ product.category }}</p>
+
+    <p><b>Stock:</b> {{ product.stock }}</p>
+
+    <!-- BUTTONS -->
+    <div class="btns">
+      <button class="cart-btn">Add to Cart</button>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="filter-container">
+  <select [(ngModel)]="selectedCategory" (change)="onCategoryChange(selectedCategory)">
+    <option value="">All Categories</option>
+    <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+  </select>
+
+  <input type="text" placeholder="Search products..." [(ngModel)]="searchKeyword" />
+  <button (click)="onSearch()">Search</button>
+  <button (click)="clearFilters()">Clear</button>
+</div>
+
+<div *ngIf="loading">Loading products...</div>
+
+<div class="products-grid">
+  <div *ngFor="let p of products" class="product-card">
+    <img [src]="'http://localhost:8080/uploads/' + p.imageUrl" alt="{{ p.name }}" />
+    <h4>{{ p.name }}</h4>
+    <p>{{ p.description }}</p>
+    <p>₹{{ p.price }}</p>
+    <p>Stock: {{ p.stock }}</p>
+    <p>Category: {{ p.category }}</p>
+  </div>
+</div>

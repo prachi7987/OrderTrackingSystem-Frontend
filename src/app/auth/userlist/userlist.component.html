@@ -1,0 +1,49 @@
+<app-admin-navbar></app-admin-navbar>
+
+<div class="user-list-container">
+  <h2>All Users</h2>
+
+  <link rel="stylesheet" href="userlist.component.css">
+
+  <table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.id }}</td>
+      <td>{{ user.username }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.role }}</td>
+      <td>
+        <span [ngClass]="user.blocked ? 'blocked' : 'active'">
+          {{ user.blocked ? 'Blocked' : 'Active' }}
+        </span>
+      </td>
+      <td>
+        <button (click)="toggleBlock(user)">
+          {{ user.blocked ? 'Unblock' : 'Block' }}
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+  <div *ngIf="users.length === 0" class="empty-state">
+    No users found.
+  </div>
+
+  <div class="pagination">
+  <button (click)="prevPage()" [disabled]="currentPage === 0">Prev</button>
+  <span>Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage + 1 === totalPages">Next</button>
+</div>
+</div>

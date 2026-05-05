@@ -1,0 +1,189 @@
+/* src/app/components/chart/chart.component.css */
+
+/* ---------------------- General page styling ---------------------- */
+.analytics-page {
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f6fa;
+  color: #333;
+}
+
+/* ---------------------- Filter row ---------------------- */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.filter-row label {
+  font-weight: 500;
+}
+
+.filter-row input[type="date"] {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.filter-row button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #4CAF50;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.filter-row button:hover {
+  background-color: #45a049;
+}
+
+/* ---------------------- Totals row ---------------------- */
+.totals-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.totals-row .card {
+  flex: 1 1 180px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.totals-row .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.totals-row .card h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #555;
+}
+
+.totals-row .card p {
+  margin: 10px 0 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+}
+
+/* ---------------------- Charts row ---------------------- */
+.charts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: space-between;
+}
+
+/* Chart cards */
+.chart-card {
+  flex: 1 1 400px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chart-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* Full-width chart card (optional) */
+.chart-card.full-width {
+  width: 50%;
+  max-width: 500px;
+  height: 250px;
+  margin: 0 auto;
+}
+
+.chart-card canvas {
+  max-width: 100%;
+  height: 300px;
+}
+
+/* ---------------------- Loader for charts ---------------------- */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.loader-container .spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #4CAF50;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---------------------- Responsive adjustments ---------------------- */
+@media (max-width: 1200px) {
+  .charts-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .totals-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .chart-card canvas {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-row button {
+    width: 100%;
+  }
+}
+
+/* ---------------------- First row with 3 charts ---------------------- */
+.charts-row-3 .chart-card {
+  flex: 1 1 calc(33.33% - 20px); /* 3 charts in one line with gap */
+  max-width: 30%;
+  height: 220px;
+}
+
+.charts-row-3 .chart-card canvas {
+  height: 250px; /* smaller canvas */
+}
+
+/* ---------------------- Second row with 2 charts ---------------------- */
+.charts-row-2 .chart-card {
+  flex: 1 1 calc(50% - 20px); /* 2 charts in one line */
+  max-width: 40%;
+  height: 280px;
+}
+
+.charts-row-2 .chart-card canvas {
+  height: 180px; /* smaller canvas */
+}

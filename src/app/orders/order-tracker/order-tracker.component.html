@@ -1,0 +1,67 @@
+<app-navbar></app-navbar>
+<div class="order2">
+  <div class="order-details">
+    <h2>Order Details</h2>
+    <p><strong>Order ID:</strong> {{ orderId }}</p>
+    <p><strong>Order Date:</strong> {{ orderDate }}</p>
+    <p><strong>Total Amount:</strong> ₹{{ amount }}</p>
+    <h3>Ordered Items:</h3>
+
+  <table class="order-items-table" *ngIf="orderItems.length > 0; else noItems">
+    <thead>
+      <tr>
+        <th>Product Name</th>
+         <th>Category</th>
+        <th>Quantity</th>
+        <th>Unit Price (₹)</th>
+        <th>Total (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of orderItems">
+        <td>{{ item.productName }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.unitPrice }}</td>
+        <td>{{ item.quantity * item.unitPrice }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noItems>
+    <p>No items found in this order.</p>
+  </ng-template>
+  </div>
+
+  <div class="order-tracker">
+    <ng-container *ngFor="let s of steps; let i = index">
+      <div class="step"
+           [ngClass]="{
+             active: step === i,
+             completed: step > i,
+             
+           }">
+        <div class="circle">
+          <ng-container *ngIf="step > i + 1; else upcoming">✔</ng-container>
+          <ng-template #upcoming>{{ i + 1 }}</ng-template>
+        </div>
+        <p>{{ s }}</p>
+      </div>
+
+      <div *ngIf="i < steps.length - 1" class="line" [ngClass]="{ completed: step > i + 1 }"></div>
+    </ng-container>
+    <div *ngIf="orderStatus === 'CANCELLED'" class="cancelled-status">
+    ❌ Products Cancelled
+  </div>
+  </div>
+
+  <div class="download-btn">
+    <button (click)="downloadInvoice(orderId)" [disabled]="status?.toLowerCase() !== 'delivered'" class="btn-invoice">
+      <i class="fas fa-file-invoice"></i> Download Invoice
+    </button>
+
+    <button (click)="navigate.goBack()" class="btn-back">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+  </div>
+</div>

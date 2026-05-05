@@ -1,0 +1,57 @@
+<app-navbar></app-navbar>
+<div class="cart1">
+<div class="mycart-container" *ngIf="cartItems.length > 0; else emptyCart">
+  <h2>🛒 Your Cart</h2>
+
+  <link rel="stylesheet" href="cart.component.css">
+
+  <table class="mycart-table">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cartItems">
+        <td>
+          <img [src]="'http://localhost:8080/uploads/' + item.imageUrl" alt="{{ item.imageUrl }}" />
+        </td>
+        <td>{{ item.name }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>
+            <button (click)="decreaseQuantity(item)">-</button>
+              <input type="number" [value]="item.quantity" (change)="updateQuantity(item, $event)" />
+            <button (click)="increaseQuantity(item)">+</button>
+        </td>
+
+        <td>₹{{ item.price * item.quantity }}</td>
+        <td>
+          <button class="mycart-remove-btn" (click)="removeItem(item)">Remove</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="cart-summary">
+    <h3>Total: ₹{{ getCartTotal() }}</h3>
+      <button 
+    class="mycart-place-order-btn" 
+    (click)="checkout()">
+    Place Order
+  </button>
+    <button class="mycart-clear-btn" (click)="clearCart()">Clear Cart</button>
+  </div>
+</div>
+
+<ng-template #emptyCart>
+  <div class="empty-cart">
+    <h2>Your cart is empty 🛒</h2>
+    <button><a routerLink="/all-products">Continue Shopping</a></button>
+  </div>
+</ng-template>
+</div>

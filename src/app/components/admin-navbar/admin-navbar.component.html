@@ -1,0 +1,95 @@
+<link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+      crossorigin="anonymous" />
+      <link rel="stylesheet" href="admin-navbar.component.css">
+
+<div class="navbar">
+  <h2>OrderTrack</h2>
+
+  <!-- <div class="search-bar">
+    <input type="text" placeholder="Search..." [(ngModel)]="searchQuery" />
+    <i class="fa fa-search"></i>
+  </div> -->
+
+  <ul class="nav-links">
+    <li><a routerLink="/chart">📊 Dashboard</a></li>
+    <li><a routerLink="/create-product">➕ Add Product</a></li>
+    <li><a routerLink="/details">📦 All Products</a></li>
+    <li><a routerLink="/orders-list">📝 All Orders</a></li>
+    <li><a routerLink="/user-list">📝Users</a></li>
+    <li class="notification-dropdown">
+      <button (click)="isDropdownOpen = !isDropdownOpen">
+        🔔 <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+      </button>
+
+      <div class="dropdown" *ngIf="isDropdownOpen">
+        <button (click)="markAllRead()">Mark all read</button>
+        <div *ngIf="notifications.length === 0">No notifications</div>
+        <ul>
+          <li *ngFor="let n of notifications; trackBy: trackById"
+          [class.unread]="!n.read"
+          (click)="goToProduct(n)">
+            <strong>{{ n.type }}</strong>: {{ n.message }}
+            <small>{{ n.createdAt | date:'short' }}</small>
+          </li>
+        </ul>
+
+      </div>
+    </li>
+  </ul>
+
+  <div class="nav-actions">
+    <i class="fa-solid fa-circle-user profile-icon" (click)="viewProfile()"></i>
+  </div>
+</div>
+
+<!-- Profile Card Overlay -->
+<div class="profile-card-overlay" *ngIf="showProfile">
+  <div class="profile-card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="profile-top">
+        <div>
+          <h3>{{ userDetails?.username }}</h3>
+          <!-- <p>{{ userDetails?.email }}</p> -->
+        </div>
+      </div>
+      <button class="close-btn" (click)="closeProfile()">✕</button>
+    </div>
+
+    <!-- 🔹 Body -->
+    <div class="card-body">
+
+      <div class="profile-row">
+        <span>👤 Role</span>
+        <strong>{{ userDetails?.role }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>📧 Email</span>
+        <strong>{{ userDetails?.email }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>🟢 Status</span>
+        <strong [ngClass]="userDetails?.blocked ? 'blocked' : 'active'">
+          {{ userDetails?.blocked ? 'Blocked' : 'Active' }}
+        </strong>
+      </div>
+
+      <!-- 🔥 New Features -->
+      <div class="profile-actions">
+        <button routerLink="/change-password" class="action-btn">
+          🔐 Change Password
+        </button>
+
+        <button class="logout-btn" (click)="logout()">
+           Logout
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

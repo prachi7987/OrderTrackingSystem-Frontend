@@ -1,0 +1,77 @@
+<app-navbar></app-navbar>
+<div class="dashboard-container">
+
+  <div class="content-wrapper">
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h2>All Products</h2>
+
+      <div class="filters">
+
+        <select [(ngModel)]="categoryFilter" (change)="onCategoryChange()" >
+            <option value="" selected>All Categories</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+
+        <input type="text" placeholder="Search by Name" [(ngModel)]="nameFilter">
+        <input type="number" placeholder="Min Price" [(ngModel)]="minPrice" (input)="checkPrice('min')" min="1">
+        <input type="number" placeholder="Max Price" [(ngModel)]="maxPrice" (input)="checkPrice('max')" min="1">
+
+
+        <div class="filter-buttons">
+          <button (click)="searchProducts()">Search</button>
+          <button (click)="loadProducts()">Reset</button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid">
+        <div 
+  *ngFor="let product of products" 
+  class="product-card"
+  (click)="viewProduct(product.id)"
+>
+          <td>
+            <img
+              [src]="'http://localhost:8080/uploads/' + product.imageUrl"
+              alt="{{ product.name }}"
+            />
+          </td>
+          <div class="product-details">
+            <h3>{{ product.name }}</h3>
+            <p class="price">₹{{ product.price }}</p>
+            <p class="description">{{ product.description }}</p>
+            <p class="stock" [ngClass]="{'out-of-stock': product.stock <= 0}">
+              {{ product.stock > 0 ? 'Total Stock: ' + product.stock : '❌ Out of Stock' }}
+            </p>
+             <!-- <p class="category"><strong>Category:</strong> {{ product.category }}</p> -->
+          </div>
+          <button (click)="addToCart(product)" class="add-to-cart">Add to Cart</button>
+           <button 
+                class="buy-now-btn" 
+                  (click)="buyNow(product)" 
+                [disabled]="product.stock <= 0">
+                Buy Now
+            </button>
+
+        
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="products.length === 0" class="empty-state">
+        No products found.
+      </div>
+
+      <div class="pagination">
+        <button (click)="prevPage()" [disabled]="page === 0">Previous</button>
+        <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+        <button (click)="nextPage()" [disabled]="page + 1 >= totalPages">Next</button>
+      </div>
+    </div>
+  </div>
+
+
+
+</div>
